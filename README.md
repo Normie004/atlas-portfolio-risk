@@ -142,31 +142,8 @@ To use the optional Alpha Vantage integration:
 4. Click **Fetch Alpha Vantage closes**. Each eligible non-cash holding uses a separate provider request, which consumes your personal quota; a quota error will be shown explicitly. This demo permits six symbols only: `RY` (maps to `RY.TRT`), `SHOP` (`SHOP.TRT`), `XBB` (`XBB.TRT`), `AAPL`, `MSFT`, `BND`. The direct provider map is restricted intentionally, to avoid silently mixing NYSE RY/USD with TSX RY/CAD. The provider's quote availability is not guaranteed; upload a CSV when unsupported or rate-limited.
 5. Alpha Vantage loads *raw, unadjusted* closes. For USD holdings, ATLAS will also request published Bank of Canada FX history; it fails visibly if either external source is unavailable. The overview's snapshot numbers are still separate from historical source data.
 
-**Historical methodology and limitations**
-
-- `value_CAD(t) = Σ fixed_quantity × raw_close(t) × USD/CAD(t) + native_cash_valued_in_CAD(t)`.
-- All non-cash symbols must share at least five dates; the engine uses their **intersection** and never fabricates missing security closes. For currency conversion, an official published FX observation at or before each date (up to five calendar days prior) can be used; future rates are never used.
-- `price_only_change_pct = (ending_value / starting_value − 1) × 100`.
-- `annualized_volatility_pct = stddev(sample_daily_value_changes) × sqrt(252) × 100`.
-- `max_drawdown_pct = min(value_t / max(value_0 ... value_t) − 1) × 100`.
-- Values describe today's **fixed quantities** repriced through past raw closes and optional published FX rates. They are *not* your portfolio's realized P&L, total returns, dividends-adjusted returns, a transaction-level backtest or forecast. Splits, dividends, coupon/accrued interest, fees, rebalancing, and benchmark/risk-free adjustments are excluded. The Bond category is supported as a simplified market-price instrument; it is not a bond yield/interest-rate pricing model.
-- API routes: `GET /api/history/sample`, `POST /api/history/upload`, `POST /api/history/analyze`, `POST /api/history/alpha-vantage`, `GET /api/history/market-status`. The Alpha Vantage key is never returned to the browser; do not deploy these unauthenticated example endpoints to a public server.
-
-## Planned stages
-
-- **v0.5:** PostgreSQL, Docker, CI/CD and automated frontend build; better market-data provenance, adjusted price and corporate-action methodology
-- **v0.6:** Source-grounded AI analyst explaining quantitative results
-
-### Engineering standards to add before claiming 'production-ready'
-
-Authentication, per-user portfolios, secrets management, auditable events, robust handling of market holidays, price timestamps and stale data, instrument identifiers, pricing of bonds and derivatives, calculation methodology validation, load testing, observability, and deployment security.
-
+  
 ## Why this project exists
 
 To bridge real engineering skills (ETL, validation, automation, APIs) with investment questions (currency exposure, stress testing, trade operations) in one demonstrable application.
 
-## Publishing updates to GitHub
-
-Your repository already exists at `Normie004/atlas-portfolio-risk`. Open GitHub Desktop, confirm that the ATLAS folder is selected, inspect the changed files, enter a summary such as `Add historical price-only portfolio risk analytics`, click **Commit to main**, then **Push origin**. Never commit keys or `.env` files.
-
-`.gitignore` excludes virtual environments, local node packages, caches and build output.
