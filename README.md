@@ -2,7 +2,7 @@
 
 A project for learning institutional-style portfolio valuation, currency exposure, trade reconciliation and historical price-only risk analysis. **This is an educational application, not investment advice or a production trading/risk system.** The bundled spot and historical prices are **synthetic**. Optional integrations support official published Bank of Canada USD/CAD rates and Alpha Vantage historical raw closes using your own API key.
 
-## Version 0.4 — what works
+## Whats up
 
 - FastAPI backend with a validated holdings input model
 - React + TypeScript dark-mode dashboard
