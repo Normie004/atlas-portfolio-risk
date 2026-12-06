@@ -93,7 +93,6 @@ def latest_fx():
     """Latest official published Bank of Canada USD/CAD observation."""
     try:
         result = fetch_fx_history(days=5)
-        # Return a small shape rather than history for this endpoint.
         return {k: value for k, value in result.items() if k != 'observations'}
     except FXUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
